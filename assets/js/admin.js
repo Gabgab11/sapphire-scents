@@ -582,7 +582,8 @@ const LOOKS=[
  {id:'noir',name:'Oud Noir',note:'Black and antique gold. Quiet and expensive.',bg:'#0D0B09',acc:'#C9A15B'},
  {id:'royal',name:'Royal Sapphire',note:'Deep sapphire blue with gold.',bg:'#0B1D5C',acc:'#E0BE6E'},
  {id:'rose',name:'Rose Oud',note:'Wine and soft rose. For Valentine’s and Mother’s Day.',bg:'#24101A',acc:'#E59AA6',season:true},
- {id:'emerald',name:'Emerald Festive',note:'Deep green with gold. For Sallah and Christmas.',bg:'#0A2620',acc:'#E2B65A',season:true}
+ {id:'emerald',name:'Emerald Festive',note:'Deep green with gold. For Sallah.',bg:'#0A2620',acc:'#E2B65A',season:true},
+ {id:'christmas',name:'Christmas',note:'Christmas red and gold, the fireplace welcome, falling snow and a greeting ribbon.',bg:'#3A0B14',acc:'#E9C46A',season:true}
 ];
 const lookName=id=>(LOOKS.find(l=>l.id===id)||LOOKS[0]).name;
 const lagosToday=()=>new Date(Date.now()+3600e3).toISOString().slice(0,10);
