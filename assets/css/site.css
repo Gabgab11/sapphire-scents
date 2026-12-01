@@ -737,7 +737,9 @@ body.lit-text .hprice{animation:rise 1s .38s both}
 .guide b{color:var(--ink);font-weight:500}
 
 /* Christmas: red petals, falling snow and a greeting ribbon */
-:root[data-look="christmas"] :is(.hbg,.front img){filter:hue-rotate(128deg) saturate(1.15) brightness(.92)}
+:root[data-look="christmas"] .hbg{object-fit:cover;object-position:62% 55%;filter:brightness(.82) saturate(1.05)}
+:root[data-look="christmas"] .front{display:none}
+:root[data-look="christmas"] .shade{background:linear-gradient(90deg,var(--bg) 0%,rgba(var(--bg-rgb),.88) 24%,rgba(var(--bg-rgb),.35) 44%,transparent 58%),linear-gradient(0deg,rgba(var(--bg-rgb),.85) 0%,transparent 26%)}
 .snow{position:fixed;inset:0;pointer-events:none;z-index:60}
 .xribbon{position:relative;z-index:61;background:linear-gradient(90deg,#2f7a55,#1f5a3e);color:#F7EFE3;text-align:center;font-size:12px;letter-spacing:.16em;text-transform:uppercase;padding:9px var(--gut-r) 9px var(--gut-l)}
 .xribbon b{color:var(--gold);font-weight:600}

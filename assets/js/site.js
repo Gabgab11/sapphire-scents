@@ -117,6 +117,8 @@ renderChrome();renderBag();
 
 /* Christmas look: a greeting ribbon and gentle snow (switched on from the dashboard) */
 if(document.documentElement.dataset.look==='christmas'){(function(){
+  const hb=document.querySelector('.hbg');if(hb&&!/christmas/.test(hb.src)){hb.src='images/seasonal/christmas-room.webp';hb.alt='A warm living room decorated for Christmas'}
+  const eb=document.querySelector('.ehero .heyebrow');if(eb)eb.lastChild.textContent=' Merry Christmas · Welcome home';
   const r=document.createElement('div');r.className='xribbon';r.innerHTML='<b>Merry Christmas</b> from Sapphire Scents · Gifts that smell like home';document.body.prepend(r);
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   const c=document.createElement('canvas');c.className='snow';c.setAttribute('aria-hidden','true');document.body.appendChild(c);
