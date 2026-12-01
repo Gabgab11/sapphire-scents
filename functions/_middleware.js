@@ -10,8 +10,8 @@ import { products, productPage, listPage, ldTag, esc, SITE } from './_lib/seo.js
 // The shop's look (theme) is picked by an owner in the dashboard and saved in the settings table.
 // It's stamped onto every page as <html data-look="…"> before the page reaches the browser,
 // so there is never a flash of the wrong colours. Cached for a minute at the edge.
-export const LOOKS = ['midnight', 'ivory', 'noir', 'royal', 'rose', 'emerald'];
-const THEME_COLOR = { midnight: '#070C29', ivory: '#F6F1E8', noir: '#0D0B09', royal: '#0B1D5C', rose: '#24101A', emerald: '#0A2620' };
+export const LOOKS = ['midnight', 'ivory', 'noir', 'royal', 'rose', 'emerald', 'christmas'];
+const THEME_COLOR = { midnight: '#070C29', ivory: '#F6F1E8', noir: '#0D0B09', royal: '#0B1D5C', rose: '#24101A', emerald: '#0A2620', christmas: '#3A0B14' };
 const lagosDay = () => new Date(Date.now() + 3600e3).toISOString().slice(0, 10); // Nigeria is UTC+1
 
 export function effectiveLook(v) {
@@ -137,7 +137,8 @@ export async function onRequest(context) {
   if (plain && !/\/(search|checkout|admin)/.test(path)) rw = rw.on('head', { element(el) { el.append(`<link rel="canonical" href="${esc(plain)}">`, { html: true }); } });
   if (look !== 'midnight') rw = rw
     .on('html', { element(el) { el.setAttribute('data-look', look); } })
-    .on('meta[name="theme-color"]', { element(el) { el.setAttribute('content', THEME_COLOR[look]); } });
+    .on('meta[name="theme-color"]', { element(el) { el.setAttribute('content', THEME_COLOR[look]); } })
+    .on('img.hbg', { element(el) { if (look === 'christmas') { el.setAttribute('src', 'images/seasonal/christmas-room.webp'); el.setAttribute('alt', 'A warm living room decorated for Christmas'); } } });
   if (seo) {
     if (seo.title) rw = rw.on('title', { element(el) { el.setInnerContent(seo.title); } })
       .on('meta[property="og:title"]', { element(el) { el.setAttribute('content', seo.title); } });

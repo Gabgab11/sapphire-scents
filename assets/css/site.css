@@ -27,6 +27,7 @@
 :root[data-look="royal"]{--sapphire-rgb:143,176,255;--bg:#0B1D5C;--bg-rgb:11,29,92;--deep:#0d2266;--deep-rgb:7,19,62;--ice:#12287A;--ice2:#183290;--ink:#F2F4FA;--ink-rgb:242,244,250;--gold:#E0BE6E;--gold-rgb:224,190,110;--gold-soft:#f0d595;--sapphire:#8fb0ff;--stage-a:#1d3a9e;--stage-b:#15307f;--stage-c:#102669}
 :root[data-look="rose"]{--sapphire-rgb:213,143,166;--bg:#24101A;--bg-rgb:36,16,26;--deep:#2b1320;--deep-rgb:22,9,15;--ice:#331624;--ice2:#401c2e;--ink:#F6E7EA;--ink-rgb:246,231,234;--gold:#E59AA6;--gold-rgb:229,154,166;--gold-soft:#f2bcc5;--sapphire:#d58fa6;--stage-a:#521f37;--stage-b:#3d1829;--stage-c:#2e1320}
 :root[data-look="emerald"]{--sapphire-rgb:111,192,163;--bg:#0A2620;--bg-rgb:10,38,32;--deep:#0c2d26;--deep-rgb:6,24,20;--ice:#10342B;--ice2:#154236;--ink:#EFE9DA;--ink-rgb:239,233,218;--gold:#E2B65A;--gold-rgb:226,182,90;--gold-soft:#efcd85;--sapphire:#6fc0a3;--stage-a:#165244;--stage-b:#113d33;--stage-c:#0d3129}
+:root[data-look="christmas"]{--sapphire-rgb:47,122,85;--bg:#3A0B14;--bg-rgb:58,11,20;--deep:#430d18;--deep-rgb:30,5,10;--ice:#4a1019;--ice2:#5a1420;--ink:#F7EFE3;--ink-rgb:247,239,227;--gold:#E9C46A;--gold-rgb:233,196,106;--gold-soft:#f3d88f;--sapphire:#2f7a55;--stage-a:#6a1626;--stage-b:#4f101c;--stage-c:#420d17}
 html{transition:none}
 
 *{box-sizing:border-box}
@@ -734,3 +735,12 @@ body.lit-text .hprice{animation:rise 1s .38s both}
 .guide ul{color:var(--mid);line-height:1.8;padding-left:20px}
 .guide a:not(.tlink){color:var(--gold)}
 .guide b{color:var(--ink);font-weight:500}
+
+/* Christmas: red petals, falling snow and a greeting ribbon */
+:root[data-look="christmas"] .hbg{object-fit:cover;object-position:62% 55%;filter:brightness(.82) saturate(1.05)}
+:root[data-look="christmas"] .front{display:none}
+:root[data-look="christmas"] .shade{background:linear-gradient(90deg,var(--bg) 0%,rgba(var(--bg-rgb),.88) 24%,rgba(var(--bg-rgb),.35) 44%,transparent 58%),linear-gradient(0deg,rgba(var(--bg-rgb),.85) 0%,transparent 26%)}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:60}
+.xribbon{position:relative;z-index:61;background:linear-gradient(90deg,#2f7a55,#1f5a3e);color:#F7EFE3;text-align:center;font-size:12px;letter-spacing:.16em;text-transform:uppercase;padding:9px var(--gut-r) 9px var(--gut-l)}
+.xribbon b{color:var(--gold);font-weight:600}
+@media (prefers-reduced-motion:reduce){.snow{display:none}}

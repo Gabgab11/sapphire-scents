@@ -114,3 +114,20 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeBag();const m=
 addEventListener('storage',e=>{if(e.key==='ss_bag'){try{BAG=JSON.parse(e.newValue||'[]')}catch(_){BAG=[]}renderBag()}});
 
 renderChrome();renderBag();
+
+/* Christmas look: a greeting ribbon and gentle snow (switched on from the dashboard) */
+if(document.documentElement.dataset.look==='christmas'){(function(){
+  const hb=document.querySelector('.hbg');if(hb&&!/christmas/.test(hb.src)){hb.src='images/seasonal/christmas-room.webp';hb.alt='A warm living room decorated for Christmas'}
+  const eb=document.querySelector('.ehero .heyebrow');if(eb)eb.lastChild.textContent=' Merry Christmas · Welcome home';
+  const r=document.createElement('div');r.className='xribbon';r.innerHTML='<b>Merry Christmas</b> from Sapphire Scents · Gifts that smell like home';document.body.prepend(r);
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const c=document.createElement('canvas');c.className='snow';c.setAttribute('aria-hidden','true');document.body.appendChild(c);
+  const x=c.getContext('2d');let W,H,F=[];const n=()=>Math.min(90,Math.round(innerWidth/14));
+  const size=()=>{W=c.width=innerWidth*devicePixelRatio;H=c.height=innerHeight*devicePixelRatio;c.style.width=innerWidth+'px';c.style.height=innerHeight+'px'};
+  const flake=()=>({x:Math.random()*W,y:Math.random()*H,r:(Math.random()*2.2+.8)*devicePixelRatio,s:(Math.random()*.6+.35)*devicePixelRatio,d:Math.random()*Math.PI*2});
+  size();for(let i=0;i<n();i++)F.push(flake());addEventListener('resize',size);
+  (function tick(t){x.clearRect(0,0,W,H);x.fillStyle='rgba(255,255,255,.85)';
+    for(const f of F){f.y+=f.s;f.x+=Math.sin(t/1600+f.d)*.35*devicePixelRatio;if(f.y>H){f.y=-5;f.x=Math.random()*W}
+      x.globalAlpha=.35+f.r/(4*devicePixelRatio);x.beginPath();x.arc(f.x,f.y,f.r,0,7);x.fill()}
+    requestAnimationFrame(tick)})(0);
+})()}
