@@ -64,3 +64,12 @@ Checkout has a **Pay now** button that appears only once Paystack is switched on
 - Product text from the database is cleaned before it is shown, so a tampered product can't inject code. Pictures load only from this site or the shop's own Supabase storage.
 - `_headers` sets a strict content security policy, HTTPS-only, no framing, and keeps the dashboard out of search engines and caches.
 - Payments: prices are always taken from the database, the "Paid" screen is confirmed with Paystack directly, and the webhook only trusts messages signed with the Paystack secret key and matching the order total.
+
+## Flutterwave (main payment platform)
+
+Pay now uses Flutterwave when its key is set, and falls back to Paystack only if Flutterwave isn't set up. In Cloudflare › Workers & Pages › sapphire-scents › Settings › Variables and secrets, add as secrets:
+
+- `FLW_SECRET_KEY`: the secret key from Flutterwave › Settings › API keys (`FLWSECK_TEST-…` first, then the live `FLWSECK-…`)
+- `FLW_WEBHOOK_HASH`: a long random phrase. Type the same phrase in Flutterwave › Settings › Webhooks › Secret hash, with the webhook URL `https://www.shopsapphirescents.com/api/pay/flutterwave`.
+
+Every payment is checked with Flutterwave before an order is marked paid: status successful, naira, the right order number and the full amount.

@@ -4,7 +4,7 @@ create table if not exists public.orders (
   id text primary key,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
-  channel text not null check (channel in ('paystack','whatsapp')),
+  channel text not null check (channel in ('flutterwave','paystack','whatsapp')),
   status text not null default 'new' check (status in ('new','awaiting_payment','paid','confirmed','dispatched','delivered','cancelled')),
   customer jsonb not null default '{}'::jsonb,
   items jsonb not null default '[]'::jsonb,
@@ -41,3 +41,7 @@ create policy "staff see orders" on public.orders for select to authenticated us
 drop policy if exists "staff update orders" on public.orders;
 create policy "staff update orders" on public.orders for update to authenticated
   using ((select private.is_staff())) with check ((select private.is_staff()));
+
+-- 2026-12-11: Flutterwave becomes the main payment platform
+alter table public.orders drop constraint if exists orders_channel_check;
+alter table public.orders add constraint orders_channel_check check (channel in ('flutterwave','paystack','whatsapp'));

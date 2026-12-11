@@ -111,7 +111,7 @@ export async function onRequest(context) {
 
   if (path.startsWith('/api/')) {
     // Payment confirmations from Paystack are signed and never throttled
-    if (path !== '/api/pay/webhook') {
+    if (path !== '/api/pay/webhook' && path !== '/api/pay/flutterwave') {
       try { if (await tooMany(request, path)) return new Response(JSON.stringify({ ok: false, error: 'Too many tries. Please wait a few minutes and try again.' }), { status: 429, headers: { 'Content-Type': 'application/json', 'Retry-After': '600' } }); }
       catch (e) { /* never block a real customer because the counter failed */ }
       // Browser requests to the shop's endpoints must come from the shop itself

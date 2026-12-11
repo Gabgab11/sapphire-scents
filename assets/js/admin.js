@@ -468,7 +468,7 @@ const oItems=o=>(o.items||[]).map(i=>`${i.name}${i.opt?' ('+i.opt+')':''} × ${i
 const oPlace=c=>[c.address,c.city,c.state,c.country].filter(Boolean).join(', ');
 const waNum=p=>{let d=String(p||'').replace(/\D/g,'');if(d.startsWith('0')&&d.length===11)d='234'+d.slice(1);return d};
 const stTag=s=>`<span class="ost ${s}">${OST[s]||s}</span>`;
-const chTag=c=>`<span class="tag">${c==='paystack'?'Paystack':'WhatsApp'}</span>`;
+const chTag=c=>`<span class="tag">${({paystack:'Paystack',flutterwave:'Flutterwave'})[c]||'WhatsApp'}</span>`;
 const money=o=>MONEY.includes(o.status)?(o.paid_amount||o.total||0):0;
 
 async function overviewView(){
@@ -554,7 +554,7 @@ function orderPanel(o){
     <fieldset><legend>Items</legend>
      <table class="t"><tbody>${(o.items||[]).map(i=>`<tr><td>${esc(i.name)}${i.opt?` <small>(${esc(i.opt)})</small>`:''}<br><small>${esc(i.kind||'')}</small></td><td>× ${+i.qty||1}</td><td style="text-align:right">${fmt(i.amount)}</td></tr>`).join('')}
      <tr><td colspan="2"><b>Total</b></td><td style="text-align:right"><b>${fmt(o.total)}</b></td></tr>
-     ${o.paid_amount?`<tr><td colspan="2">Paid${o.paystack_ref?` <small>(Paystack ${esc(o.paystack_ref)})</small>`:''}</td><td style="text-align:right">${fmt(o.paid_amount)}</td></tr>`:''}</tbody></table>
+     ${o.paid_amount?`<tr><td colspan="2">Paid${o.paystack_ref?` <small>(${esc(o.paystack_ref)})</small>`:''}</td><td style="text-align:right">${fmt(o.paid_amount)}</td></tr>`:''}</tbody></table>
      <p class="hint">Delivery is not included. Agree it with the customer.</p>
     </fieldset>
     <fieldset><legend>Status</legend>
