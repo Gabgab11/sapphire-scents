@@ -20,6 +20,9 @@ export async function onRequestPost({ request, env }) {
   let b = {};
   try { b = await request.json(); } catch (e) {}
   if (clean(b.website)) return json(400, { ok: false, error: 'Unknown request' });
+  // While the payment account is in test mode, only the team's test checkouts may use it
+  const testing = p === 'flutterwave' ? flwMode(env) === 'test' : payMode(env) === 'test';
+  if (testing && b.test !== true) return json(503, { ok: false, error: 'Card payment is being switched on. Please tap Pay via WhatsApp for now.' });
   try {
     const o = await buildOrder(env, b);
     if (o.error) return json(o.error[0], { ok: false, error: o.error[1] });
