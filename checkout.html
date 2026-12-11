@@ -12,7 +12,7 @@
 <meta property="og:image" content="/images/crown-jagaban.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070C29'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='36' fill='%23FF9E0D'%3ES%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@400;500&display=swap">
-<link rel="stylesheet" href="assets/css/site.css?v=202612111400">
+<link rel="stylesheet" href="assets/css/site.css?v=202612111410">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
@@ -47,10 +47,10 @@
 </div></section>
 </main>
 <footer id="site-footer"></footer>
-<script src="assets/js/catalog.js?v=202612111400"></script>
+<script src="assets/js/catalog.js?v=202612111410"></script>
 <script src="/api/catalog"></script>
-<script src="assets/js/site.js?v=202612111400"></script>
-<script src="assets/js/places.js?v=202612111400"></script>
+<script src="assets/js/site.js?v=202612111410"></script>
+<script src="assets/js/places.js?v=202612111410"></script>
 <script>ssPlacesInit()</script>
 <script>
 
@@ -60,7 +60,7 @@ function sum(){
 }
 sum();addEventListener('storage',sum);
 let PAY=false,TESTPAY=false;
-fetch('/api/pay/init',{cache:'no-store'}).then(r=>r.ok?r.json():{}).then(j=>{let T=false;try{T=new URLSearchParams(location.search).has('testpay')||sessionStorage.getItem('ss_testpay')==='1';if(T)sessionStorage.setItem('ss_testpay','1')}catch(e){}TESTPAY=j.mode==='test';PAY=!!j.enabled&&(j.mode==='live'||T);if(PAY){$('#payBtn').hidden=false;$('#waBtn').classList.remove('solid');$('#payNote').textContent='Pay now opens Flutterwave’s secure page for card, bank transfer or USSD. Pay via WhatsApp sends your order to the Sapphire team to pay by transfer. Delivery is arranged with you after.'}}).catch(()=>{});
+fetch('/api/pay/init',{cache:'no-store'}).then(r=>r.ok?r.json():{}).then(j=>{let T=false;try{T=new URLSearchParams(location.search).has('testpay')||sessionStorage.getItem('ss_testpay')==='1';if(T)sessionStorage.setItem('ss_testpay','1')}catch(e){}TESTPAY=j.mode==='test';PAY=!!j.enabled&&(j.mode==='live'||T);if(PAY){$('#payBtn').hidden=false;$('#waBtn').hidden=true;$('#payNote').textContent='Pay now opens Flutterwave’s secure page to pay by card, bank transfer or USSD. The Sapphire team then contacts you to arrange delivery.'}}).catch(()=>{});
 let WA='';fetch('assets/js/config.json',{cache:'no-store'}).then(r=>r.json()).then(c=>{WA=String(c.whatsapp||'').replace(/\D/g,'')}).catch(()=>{});
 (async()=>{const q=new URLSearchParams(location.search),ref=q.get('reference')||q.get('trxref')||q.get('tx_ref'),tid=q.get('transaction_id')||'';if(!ref)return;
  $('#coForm').innerHTML='<div class="done"><div class="eyebrow">Checking your payment…</div><p style="color:var(--mid)">One moment while we confirm your payment.</p></div>';
